@@ -1,0 +1,28 @@
+---
+- name: Install Prometheus and Node Exporter
+  hosts: myserver
+  become: yes
+
+  tasks:
+    - name: 1. Update APT cache
+      apt:
+        update_cache: yes
+
+    - name: 2. Install Prometheus and Node Exporter
+      apt:
+        name:
+          - prometheus
+          - prometheus-node-exporter
+        state: present
+
+    - name: 3. Start and Enable Prometheus
+      service:
+        name: prometheus
+        state: started
+        enabled: yes
+
+    - name: 4. Start and Enable Node Exporter
+      service:
+        name: prometheus-node-exporter
+        state: started
+        enabled: yes

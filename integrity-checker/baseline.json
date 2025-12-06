@@ -1,0 +1,7 @@
+{
+    "./packages.microsoft.gpg": "098f10efd65c0d0a856a980144b5f37c05374eaa575a208d46913fd8f7eae951",
+    "./malware.exe": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "./db_config.txt": "117fc133a2f193824a4bb7ed4620750758dfdbaaf828fbda239c18f3fe0e78d0",
+    "./app_key.py": "68db551028d7c2dfb0d383b62c0ba9dc0f07ec785b957a3308cc0e708ab51171",
+    "./Dockerfile": "5c761cae9c59ee97c00fea65540187c9c33fb07657d4a6e47bd0794808547ef7"
+}

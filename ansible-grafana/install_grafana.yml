@@ -1,0 +1,37 @@
+---
+- name: Install and Configure Grafana
+  hosts: myserver
+  become: yes  # This means "Run as sudo"
+
+  tasks:
+    - name: 1. Install required system packages
+      apt:
+        name:
+          - apt-transport-https
+          - software-properties-common
+          - wget
+        state: present
+        update_cache: yes
+
+    - name: 2. Add Grafana GPG key
+      apt_key:
+        url: https://apt.grafana.com/gpg.key
+        state: present
+
+    - name: 3. Add Grafana Repository
+      apt_repository:
+        repo: "deb https://apt.grafana.com stable main"
+        state: present
+        filename: grafana
+
+    - name: 4. Install Grafana Enterprise
+      apt:
+        name: grafana-enterprise
+        state: present
+        update_cache: yes
+
+    - name: 5. Start and Enable Grafana Service
+      service:
+        name: grafana-server
+        state: started
+        enabled: yes
